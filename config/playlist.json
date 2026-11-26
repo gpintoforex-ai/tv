@@ -1,6 +1,8 @@
 {
   "settings": {
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "showClock": true,
+    "weatherPosition": "bottom-right"
   },
   "items": [
     {
@@ -12,10 +14,6 @@
       "type": "image",
       "src": "./assets/flyers/1080x1920Joint.jpg",
       "duration": 10
-    },
-    {
-      "type": "video",
-      "src": "./assets/media/50TopHits2026PlaylistTrendingMusic2026SpotifyMixBestTikTokSongsHitsCollection-YouTube-GoogleChrome2026-03-2508-09-50.mp4"
     }
   ]
 }
