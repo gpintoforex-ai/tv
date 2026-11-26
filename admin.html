@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TV Signage - Administração</title>
-  <link rel="stylesheet" href="./styles.css?v=preview-9" />
+  <link rel="stylesheet" href="./styles.css?v=drive-1" />
 </head>
 <body class="admin-body">
   <main class="admin-wrap">
@@ -43,6 +43,45 @@
           </select>
         </label>
       </div>
+    </section>
+
+    <section class="admin-card" aria-labelledby="driveHeading">
+      <h2 id="driveHeading">Google Drive</h2>
+      <p>Escolha fotografias e vídeos da sua conta Google e importe-os para a TV. Os ficheiros originais permanecem no Drive.</p>
+      <p class="drive-help">Os ficheiros escolhidos serão copiados para o armazenamento da TV e ficarão acessíveis pelo respetivo endereço. A reprodução começa depois de guardar a playlist. Alterações posteriores no Drive não são sincronizadas automaticamente.</p>
+      <div class="actions drive-actions">
+        <button id="driveChooseBtn" class="btn" type="button" disabled>Escolher do Google Drive</button>
+        <label class="drive-duration">Duração das fotografias (segundos)
+          <input id="driveDuration" type="number" min="1" max="3600" value="10" />
+        </label>
+      </div>
+      <p id="driveStatus" class="admin-status" role="status" aria-live="polite">A verificar a ligação ao Google Drive…</p>
+      <ul id="driveResults" class="drive-results" aria-label="Resultado das importações"></ul>
+      <details id="driveSetup" class="drive-setup">
+        <summary>Configurar ligação ao Google Drive</summary>
+        <p>Esta configuração é feita uma vez, no mesmo projeto Google Cloud. Não é necessário tornar os seus ficheiros públicos.</p>
+        <ol class="drive-help">
+          <li>No <a href="https://console.cloud.google.com/apis/library" target="_blank" rel="noopener noreferrer">Google Cloud (abre noutra janela)</a>, ative Google Drive API e Google Picker API.</li>
+          <li>Configure o consentimento OAuth e crie um cliente do tipo <strong>Aplicação Web</strong>. Em origens JavaScript autorizadas, adicione <code id="driveOrigin"></code>. Se o projeto estiver em teste, adicione a sua conta aos utilizadores de teste.</li>
+          <li>Crie uma chave de API. Restrinja-a ao Google Picker API e às origens <code id="driveReferrer"></code> e <code>https://docs.google.com/*</code>.</li>
+          <li>Preencha os três campos abaixo com dados do mesmo projeto. O número do projeto é numérico; não é o nome ou ID textual.</li>
+        </ol>
+        <form id="driveConfigForm">
+          <div class="grid-2">
+            <label class="span-2">Client ID OAuth
+              <input id="driveClientId" name="clientId" type="text" placeholder="…apps.googleusercontent.com" required autocomplete="off" />
+            </label>
+            <label>Chave de API para o Google Picker
+              <input id="driveApiKey" name="apiKey" type="password" required autocomplete="off" />
+            </label>
+            <label>Número do projeto Google Cloud
+              <input id="driveAppId" name="appId" type="text" inputmode="numeric" required autocomplete="off" />
+            </label>
+          </div>
+          <div class="actions"><button id="driveSaveConfigBtn" class="btn ghost" type="submit">Guardar configuração</button></div>
+        </form>
+        <p class="drive-help">A ligação usa apenas os ficheiros que selecionar no Google. A autorização temporária fica em memória durante a importação. Fotografias e vídeos: até 500 MB por ficheiro.</p>
+      </details>
     </section>
 
     <section class="admin-card">
@@ -102,6 +141,7 @@
     <div id="previewDialog" class="preview-dialog" role="dialog" aria-modal="true" aria-label="Pré-visualização ampliada"></div>
   </div>
 
-  <script src="./admin.js?v=preview-9"></script>
+  <script src="./admin.js?v=drive-1"></script>
+  <script src="./drive.js?v=drive-1" defer></script>
 </body>
 </html>

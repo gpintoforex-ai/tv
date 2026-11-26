@@ -1,4 +1,5 @@
 import defaultPlaylist from '../config/playlist.json' with { type: 'json' };
+import { createDriveHandler } from './google-drive.mjs';
 
 const PLAYLIST_KEY = 'config/playlist.json';
 const MAX_UPLOAD = 20 * 1024 * 1024;
@@ -115,6 +116,7 @@ async function media(request,env,path) {
   if(!object)return json({error:'Ficheiro não encontrado.'},404);
   return new Response(object.body,{status:range?206:200,headers});
 }
+const handleDrive=createDriveHandler({json,readJson,requireAdmin});
 export default {
   async fetch(request,env) {
     try {
@@ -129,6 +131,7 @@ export default {
       }
       if(path.startsWith('/api/')) {
         if(!env.TV_STORAGE)return json({error:'Armazenamento R2 não configurado.'},503);
+        if(path.startsWith('/api/drive/'))return await handleDrive(request,env,path);
         if(path==='/api/playlist')return await playlist(request,env);
         if(path==='/api/upload')return await upload(request,env);
         if(path.startsWith('/api/media/'))return await media(request,env,path);

@@ -344,6 +344,20 @@ select {
   padding: 8px 0;
 }
 
+.drive-help { font-size: 14px; line-height: 1.65; opacity: .85; }
+.drive-help a { color: var(--accent); }
+.drive-help li { margin-bottom: 10px; }
+.drive-help code { overflow-wrap: anywhere; font-size: 13px; }
+.drive-actions { align-items: end; flex-wrap: wrap; }
+.drive-duration { display: grid; gap: 6px; font-size: 14px; max-width: 250px; }
+.drive-setup { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+.drive-setup summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
+.drive-setup form { margin-top: 18px; }
+.drive-results { padding-left: 22px; line-height: 1.6; font-size: 14px; overflow-wrap: anywhere; }
+.drive-results:empty { display: none; }
+.drive-results li { margin-bottom: 6px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
 .empty {
   opacity: 0.7;
   margin: 0;

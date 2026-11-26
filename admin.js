@@ -446,6 +446,13 @@ async function loadPlaylist() {
 }
 
 saveBtn.addEventListener("click", savePlaylist);
+document.addEventListener("tv-drive-imported", (event) => {
+  const items = event.detail?.items;
+  if (!Array.isArray(items) || items.length === 0) return;
+  playlist.push(...items.map(normalizeItem));
+  renderList();
+  setStatus(`${items.length} ficheiro(s) do Google Drive adicionado(s). Clique em 'Guardar playlist' para aplicar na TV.`, "ok");
+});
 addBtn.addEventListener("click", addItem);
 reloadBtn.addEventListener("click", loadPlaylist);
 previewCloseEl.addEventListener("click", closePreviewModal);

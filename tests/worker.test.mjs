@@ -74,5 +74,7 @@ test('invalid requests never create stored files',async()=>{
   assert.equal(env.TV_STORAGE.objects.size,0);
   assert.equal((await call('/api/media/flyers/missing.png')).status,404);
   assert.equal((await call('/api/unknown')).status,404);
+  assert.equal((await call('/api/drive/config')).status,401);
+  assert.equal((await call('/api/drive/import',{method:'POST'})).status,401);
   assert.equal((await call('/api/playlist',{method:'DELETE'})).status,405);
 });

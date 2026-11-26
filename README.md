@@ -59,6 +59,42 @@ públicos é explícita no script de build, impedindo a publicação do reposit�
 
 As funções Netlify foram mantidas para compatibilidade; não são usadas no Cloudflare.
 
+### Google Drive
+
+O painel inclui **Escolher do Google Drive**: autoriza a conta, seleciona um ou vários
+ficheiros e copia-os para R2. Depois deve clicar em **Guardar playlist**. A TV usa as
+cópias e continua a reproduzi-las sem sessão Google. Não existe sincronização automática
+de pastas, alterações ou eliminações no Drive. Os ficheiros selecionados ficam acessíveis
+através dos endereços de reprodução da TV; os originais não precisam de ser públicos.
+
+Antes da primeira utilização, abrir **Configurar ligação ao Google Drive** no painel:
+
+1. Criar ou escolher um projeto no Google Cloud e ativar **Google Drive API** e **Google Picker API**.
+2. Configurar o consentimento OAuth; em modo de teste, adicionar a conta Google que vai escolher os ficheiros.
+3. Criar um cliente OAuth **Aplicação Web**, com origem JavaScript autorizada
+   `https://tv.gpintoforex.workers.dev`. Para desenvolvimento, adicionar também `http://localhost:8787`.
+4. Criar uma chave de API restrita ao **Google Picker API**, com restrições de Websites para
+   `https://tv.gpintoforex.workers.dev/*` e `https://docs.google.com/*`.
+5. Introduzir no painel o Client ID, a chave de API e o número do mesmo projeto Google Cloud.
+   Não é necessário Client Secret, refresh token, conta de serviço ou tornar as pastas públicas.
+
+A configuração é guardada separadamente em `integrations/google-drive.json`, no bucket
+privado, acessível apenas pelos endpoints autenticados `/api/drive/config`.
+O Google Picker usa `drive.file`, que permite escolher ficheiros específicos. A aplicação
+só faz pedidos de leitura ao Google. O token temporário é enviado por HTTPS durante a
+importação e não é persistido em R2, na playlist, no código público ou no localStorage.
+Não colocar credenciais Google no GitHub.
+
+Importação: JPG, PNG, GIF, WebP, AVIF, MP4, WebM, MOV, M4V e OGV, até **500 MB** por
+ficheiro, através de streaming para R2. Os codecs dos vídeos têm de ser suportados pelo
+navegador da TV; a aplicação não faz conversão de vídeo. O limite do upload manual continua
+a ser 20 MB. Cada ficheiro da seleção é importado separadamente, e os resultados indicam
+falhas de permissões, tamanhos e sessões expiradas sem descartar os ficheiros já importados.
+
+Referências: [Google Picker](https://developers.google.com/workspace/drive/picker/guides/web-picker),
+[âmbito drive.file](https://developers.google.com/workspace/drive/api/guides/api-specific-auth),
+[download autorizado](https://developers.google.com/workspace/drive/api/guides/manage-downloads).
+
 ## Estrutura
 
 - `index.html` (modo TV)
